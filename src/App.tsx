@@ -1,24 +1,24 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import DaylieUpdateForm from "./components/DaylieUpdateForm";
+import RichTextEditor from "./components/RichTextEditor";
 
 function App() {
+  const [editorData, setEditorData] = useState<string>("");
+
+  const handleSubmit = (updatedEditorData: string) => {
+    setEditorData(updatedEditorData);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="grid grid-cols-2 bg-cream-blue rounded p-4 gap-4 w-screen h-screen">
+      <div className="border rounded border-slate-700 p-4">
+        <div className="form-container">
+          <DaylieUpdateForm onSubmit={handleSubmit} />
+        </div>
+      </div>
+      <div className="border h-fit rounded border-slate-700 ">
+        <RichTextEditor editorData={editorData} />
+      </div>
     </div>
   );
 }
