@@ -1,7 +1,8 @@
 import { useState } from "react";
 import DaylieUpdateForm from "./components/DaylieUpdateForm";
 import RichTextEditor from "./components/RichTextEditor";
-
+import SwitchAccessShortcutIcon from "@mui/icons-material/SwitchAccessShortcut";
+import FloatingButton from "./components/FloatingButton";
 function App() {
   const [editorData, setEditorData] = useState<string>("");
 
@@ -19,6 +20,9 @@ function App() {
       <div className="border h-fit rounded border-slate-700 ">
         <RichTextEditor editorData={editorData} />
       </div>
+      <FloatingButton 
+        Icon={ <SwitchAccessShortcutIcon /> }
+      />
     </div>
   );
 }
