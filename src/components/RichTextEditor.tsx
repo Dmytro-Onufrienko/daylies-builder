@@ -24,8 +24,9 @@ const RichTextEditor: FC<RichTextEditorProps> = ({ editorData }) => {
 
   return (
     <Editor
-      editorClassName="h-full bg-cream-orange px-4"
-      wrapperClassName="h-fit-content"
+      toolbarClassName="m-0"
+      editorClassName="flex-1 bg-cream-orange px-4"
+      wrapperClassName="flex flex-col h-full"
       editorState={editorState}
       onEditorStateChange={setEditorState}
     />

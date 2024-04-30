@@ -1,4 +1,4 @@
-import Layout from "./Layout";
+import MainLayout from "./MainLayout";
 import { CssBaseline } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDateFns } from "@mui/x-date-pickers/AdapterDateFnsV3";
@@ -9,7 +9,7 @@ function App() {
     <StrictMode>
       <LocalizationProvider dateAdapter={AdapterDateFns}>
         <CssBaseline />
-        <Layout />
+        <MainLayout />
       </LocalizationProvider>
     </StrictMode>
   );

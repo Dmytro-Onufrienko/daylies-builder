@@ -1,8 +1,11 @@
-import { Fab } from "@mui/material";
-import { FC, ReactElement } from "react";
+import { IconButton, Fab } from "@mui/material";
+import { FC } from "react";
+import SwitchAccessShortcutIcon from "@mui/icons-material/SwitchAccessShortcut";
+import clsx from "clsx";
 
 interface FloatingButtonProps {
-  Icon: ReactElement;
+  onClick: () => void;
+  className?: string;
 }
 
 const fabStyle = {
@@ -11,11 +14,15 @@ const fabStyle = {
   right: 16,
 };
 
-const FloatingButton: FC<FloatingButtonProps> = ({ Icon }) => {
+const FloatingButton: FC<FloatingButtonProps> = ({ onClick, className }) => {
   return (
-    <Fab sx={fabStyle} color="primary" aria-label="add">
-      {Icon}
-    </Fab>
+    <div className={className}>
+      <Fab sx={fabStyle} color="primary" aria-label="add">
+        <IconButton className={clsx(className)} onClick={onClick}>
+          <SwitchAccessShortcutIcon />
+        </IconButton>
+      </Fab>
+    </div>
   );
 };
 
