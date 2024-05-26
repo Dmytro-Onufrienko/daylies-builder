@@ -24,9 +24,18 @@ const RichTextEditor: FC<RichTextEditorProps> = ({ editorData }) => {
 
   return (
     <Editor
-      toolbarClassName="m-0"
-      editorClassName="flex-1 bg-cream-orange px-4"
-      wrapperClassName="flex flex-col h-full"
+      toolbar={{
+        options: [
+          "inline",
+          "fontSize",
+          "list",
+          "textAlign",
+          "link",
+        ],
+      }}
+      toolbarClassName="m-0 bg-slate-100 rounded"
+      editorClassName="flex-1 px-4 rounded"
+      wrapperClassName="flex flex-col h-full bg-slate-100 rounded"
       editorState={editorState}
       onEditorStateChange={setEditorState}
     />
