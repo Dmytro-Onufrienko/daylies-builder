@@ -7,43 +7,42 @@ import TimeSpentSelect from "./TimeSpentSelect";
 import { formatTasks } from "../helpers/format/formatTasks";
 import { formatText } from "../helpers/format/formatText";
 
-interface DaylieUpdateFormProps {
+interface DailyUpdateFormProps {
   onSubmit: (updatedEditorData: string) => void;
 }
 
 export type FormTasks = Record<string, string>;
 
-export type DaylieFormDate = {
+export type DailyFormDate = {
   project: string;
   date: Date;
   timeSpent: number | string;
   completed: FormTasks;
   questions: FormTasks;
-  tommorrow: FormTasks;
+  tomorrow: FormTasks;
 };
 
-const DaylieUpdateForm: FC<DaylieUpdateFormProps> = ({ onSubmit }) => {
+const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
   const {
     register,
     handleSubmit: formSubmit,
     control,
     setValue,
-  } = useForm<DaylieFormDate>();
+  } = useForm<DailyFormDate>();
 
-  const handleSubmit = (data: DaylieFormDate) => {
-    const { completed, questions, tommorrow } = data;
-    console.log(completed, questions, tommorrow);
-    const formatedCompleted = formatTasks(completed);
-    const formatedQuestions = formatTasks(questions);
-    const formatedTomorrow = formatTasks(tommorrow);
-    const formatedText = formatText({
+  const handleSubmit = (data: DailyFormDate) => {
+    const { completed, questions, tomorrow } = data;
+    const formattedCompleted = formatTasks(completed);
+    const formattedQuestions = formatTasks(questions);
+    const formattedTomorrow = formatTasks(tomorrow);
+    const formattedText = formatText({
       ...data,
-      completed: formatedCompleted,
-      questions: formatedQuestions,
-      tommorrow: formatedTomorrow,
+      completed: formattedCompleted,
+      questions: formattedQuestions,
+      tomorrow: formattedTomorrow,
     });
-    console.log(formatedText);
-    onSubmit(formatedText);
+    console.log(formattedText);
+    onSubmit(formattedText);
   };
 
   return (
@@ -75,7 +74,7 @@ const DaylieUpdateForm: FC<DaylieUpdateFormProps> = ({ onSubmit }) => {
             render={({ field }) => <TimeSpentSelect field={field} />}
           />
         </div>
-        <div className="p-4 rounded bg-cream-orange">
+        <div className="p-4 rounded">
           <DynamicInputFields
             title="Things done"
             fieldPrefix="completed"
@@ -87,17 +86,19 @@ const DaylieUpdateForm: FC<DaylieUpdateFormProps> = ({ onSubmit }) => {
             onChange={(value: FormTasks) => setValue("questions", value)}
           />
           <DynamicInputFields
-            title="Tommorrow plans"
-            fieldPrefix="tommorrow"
-            onChange={(value: FormTasks) => setValue("tommorrow", value)}
+            title="Tomorrow plans"
+            fieldPrefix="tomorrow"
+            onChange={(value: FormTasks) => setValue("tomorrow", value)}
           />
         </div>
       </div>
-      <Button type="submit" variant="contained" color="primary">
-        Submit
-      </Button>
+      <div className="w-full flex justify-center">
+        <Button type="submit" variant="contained" color="primary">
+          Submit
+        </Button>
+      </div>
     </form>
   );
 };
 
-export default DaylieUpdateForm;
+export default DailyUpdateForm;

@@ -1,12 +1,12 @@
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { FC } from "react";
 import { ControllerRenderProps  } from "react-hook-form";
-import { DaylieFormDate } from "./DaylieUpdateForm";
+import { DailyFormDate } from "./DaylieUpdateForm";
 
 const arr = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 interface TimeSpentSelectProps {
-  field: ControllerRenderProps<DaylieFormDate, "timeSpent">;
+  field: ControllerRenderProps<DailyFormDate, "timeSpent">;
 }
 
 const TimeSpentSelect: FC<TimeSpentSelectProps> = ({ field }) => {

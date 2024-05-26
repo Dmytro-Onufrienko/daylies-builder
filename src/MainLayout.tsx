@@ -1,5 +1,5 @@
 import { FC, useState } from "react";
-import DaylieUpdateForm from "./components/DaylieUpdateForm";
+import DailyUpdateForm from "./components/DaylieUpdateForm";
 import FloatingButton from "./components/FloatingButton";
 import RichTextEditor from "./components/RichTextEditor";
 import clsx from "clsx";
@@ -19,18 +19,17 @@ const MainLayout: FC<LayoutProps> = () => {
   };
 
   return (
-    <div
-      className={
-        "grid lg:grid-cols-2  bg-cream-blue rounded p-4 gap-4 w-screen h-screen"
-      }
-    >
+    <div className={"grid lg:grid-cols-2 rounded p-4 gap-4 w-screen h-screen"}>
       <div
-        className={clsx("block border rounded border-slate-700 p-4", {
-          "max-lg:hidden": !isFormVisible,
-        })}
+        className={clsx(
+          "block border rounded border-slate-700 p-4 bg-slate-100",
+          {
+            "max-lg:hidden": !isFormVisible,
+          }
+        )}
       >
         <div className="form-container">
-          <DaylieUpdateForm onSubmit={handleSubmit} />
+          <DailyUpdateForm onSubmit={handleSubmit} />
         </div>
       </div>
       <div

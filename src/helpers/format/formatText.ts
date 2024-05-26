@@ -6,7 +6,7 @@ type FormatText = (options: {
   timeSpent: number | string;
   completed: string[];
   questions: string[];
-  tommorrow: string[];
+  tomorrow: string[];
 }) => string;
 
 export const formatText: FormatText = ({
@@ -15,25 +15,26 @@ export const formatText: FormatText = ({
   timeSpent,
   completed,
   questions,
-  tommorrow,
+  tomorrow,
 }) => {
-  const heading: string = `<h1>${project}: ${formatDate(date)}</h1>`;
-  const formatedCompleted = formatTasks(
-    "Today I have done the following:",
+  const heading: string = `
+    <b><h1>${project}:</h1></b>`;
+  const formattedCompleted = formatTasks(
+    `Today <b>(${formatDate(date)})</b> I have done the following:`,
     completed
   );
-  const formatedQuestions = formatTasks(
-    "Questions/blockers and other:",
+  const formattedQuestions = formatTasks(
+    "<b>Questions/blockers and other:</b>",
     questions
   );
-  const formatedTomorrow = formatTasks("Tommorrow plans:", tommorrow);
+  const formattedTomorrow = formatTasks("<b>Tomorrow plans:</b>", tomorrow);
 
   return `
     ${heading}
-    ${formatedCompleted}
-    ${formatedQuestions}
-    ${formatedTomorrow}
+    ${formattedCompleted}
+    ${formattedQuestions}
     <h3>Total time spent: ${timeSpent} Hours</h3>
+    ${formattedTomorrow}
   `;
 };
 
