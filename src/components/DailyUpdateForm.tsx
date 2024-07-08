@@ -11,7 +11,7 @@ interface DailyUpdateFormProps {
   onSubmit: (updatedEditorData: string) => void;
 }
 
-export type FormTasks = Record<string, string>;
+export type FormTasks = Array<{ id: number; uuid: string; value: string; }>;
 
 export type DailyFormDate = {
   project: string;
@@ -32,6 +32,7 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
 
   const handleSubmit = (data: DailyFormDate) => {
     const { completed, questions, tomorrow } = data;
+    console.log("completed", data.completed);
     const formattedCompleted = formatTasks(completed);
     const formattedQuestions = formatTasks(questions);
     const formattedTomorrow = formatTasks(tomorrow);
@@ -41,7 +42,6 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
       questions: formattedQuestions,
       tomorrow: formattedTomorrow,
     });
-    console.log(formattedText);
     onSubmit(formattedText);
   };
 
@@ -77,17 +77,14 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
         <div className="p-4 rounded">
           <DynamicInputFields
             title="Things done"
-            fieldPrefix="completed"
             onChange={(value: FormTasks) => setValue("completed", value)}
           />
           <DynamicInputFields
             title="Questions/blocker and other"
-            fieldPrefix="questions"
             onChange={(value: FormTasks) => setValue("questions", value)}
           />
           <DynamicInputFields
             title="Tomorrow plans"
-            fieldPrefix="tomorrow"
             onChange={(value: FormTasks) => setValue("tomorrow", value)}
           />
         </div>

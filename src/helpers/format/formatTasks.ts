@@ -1,10 +1,11 @@
-export const formatTasks = (tasks?: Record<string, string>): string[] => {
+import { FormTasks } from "../../components/DailyUpdateForm";
+
+export const formatTasks = (tasks?: FormTasks): string[] => {
   if (!tasks) {
     return [];
   }
-  
-  const taskKeys: string[] = Object.keys(tasks);
-  const sortedTaskKeys = taskKeys.sort();
 
-  return sortedTaskKeys.map((tasksKey) => tasks[tasksKey]);
+  const sortedTasks = tasks.sort((a, b) => a.id - b.id);
+
+  return sortedTasks.map((task) => task.value);
 };

@@ -1,5 +1,5 @@
 import { FC, useState } from "react";
-import DailyUpdateForm from "./components/DaylieUpdateForm";
+import DailyUpdateForm from "./components/DailyUpdateForm";
 import FloatingButton from "./components/FloatingButton";
 import RichTextEditor from "./components/RichTextEditor";
 import clsx from "clsx";

@@ -1,28 +1,42 @@
-import { Box, Button, TextField } from "@mui/material";
-import { FC, useState } from "react";
+import { Box, TextField, IconButton, InputAdornment } from "@mui/material";
+import { FC, useRef, useState } from "react";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
-import { FormTasks } from "./DaylieUpdateForm";
+import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
+import { v4 as uuidv4 } from "uuid";
+import { FormTasks } from "./DailyUpdateForm";
 
 interface DynamicInputFieldsProps {
   title: string;
-  fieldPrefix: string;
-  onChange: (value: Record<string, string>,) => void;
+  onChange: (value: FormTasks) => void;
 }
 
 const DynamicInputFields: FC<DynamicInputFieldsProps> = ({
   title,
-  fieldPrefix,
   onChange,
 }) => {
-  const [fields, setFields] = useState<FormTasks>({ [`${fieldPrefix}-1`]: "" });
+  const countRef = useRef(0);
+  const [fields, setFields] = useState<FormTasks>([
+    { id: countRef.current, uuid: uuidv4(), value: "" },
+  ]);
 
   const addInput = () => {
-    const newFieldName = `${fieldPrefix}-${Object.keys(fields).length + 1}`;
-    setFields({ ...fields, [newFieldName]: "" });
+    countRef.current++
+    setFields((prevFields) => [
+      ...prevFields,
+      { id: countRef.current, uuid: uuidv4(), value: "" },
+    ]);
   };
 
-  const handleChange = (fieldKey: string, value: string) => {
-    const newFields = { ...fields, [fieldKey]: value }
+  const handleChange = (fieldId: string, value: string) => {
+    const newFields = fields.map((field) =>
+      field.uuid === fieldId ? { ...field, value } : field
+    );
+    setFields(newFields);
+    onChange(newFields);
+  };
+
+  const handleDelete = (fieldId: string) => {
+    const newFields = fields.filter((field) => field.uuid !== fieldId);
     setFields(newFields);
     onChange(newFields);
   };
@@ -31,21 +45,39 @@ const DynamicInputFields: FC<DynamicInputFieldsProps> = ({
     <>
       <h1 className="text-xl">{title}</h1>
       <div className="flex flex-col gap-4">
-        {Object.keys(fields).map((fieldName, index) => (
-          <Box key={index}>
+        {fields.map((field) => (
+          <Box key={field.id}>
             <TextField
-              id={fieldName}
+              id={field.uuid}
               variant="outlined"
               fullWidth
-              placeholder={fieldName}
-              value={fields[fieldName]}
-              onChange={(event) => handleChange(fieldName, event.target.value)}
+              placeholder={"Type here..."}
+              value={field.value}
+              onChange={(event) => handleChange(field.uuid, event.target.value)}
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton
+                      onClick={() => handleDelete(field.uuid)}
+                      aria-label="delete"
+                      edge="end"
+                      color="error"
+                    >
+                      <RemoveCircleOutlineIcon />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              }}
             />
           </Box>
         ))}
-        <Button variant="text" onClick={addInput} sx={{ marginLeft: "auto" }}>
+        <button
+          type="button"
+          onClick={addInput}
+          className="w-fit bg-none ml-auto pr-[10px]"
+        >
           <AddCircleOutlineIcon color="primary" />
-        </Button>
+        </button>
       </div>
     </>
   );
