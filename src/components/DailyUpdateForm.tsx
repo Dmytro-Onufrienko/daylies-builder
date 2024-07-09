@@ -32,7 +32,6 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
 
   const handleSubmit = (data: DailyFormDate) => {
     const { completed, questions, tomorrow } = data;
-    console.log("completed", data.completed);
     const formattedCompleted = formatTasks(completed);
     const formattedQuestions = formatTasks(questions);
     const formattedTomorrow = formatTasks(tomorrow);
@@ -42,6 +41,7 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
       questions: formattedQuestions,
       tomorrow: formattedTomorrow,
     });
+    console.log(formattedText);
     onSubmit(formattedText);
   };
 
