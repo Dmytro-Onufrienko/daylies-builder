@@ -46,9 +46,12 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
   };
 
   return (
-    <form onSubmit={formSubmit(handleSubmit)}>
-      <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-3 gap-4">
+    <form
+      className="h-full flex flex-1 flex-col"
+      onSubmit={formSubmit(handleSubmit)}
+    >
+      <div className="flex flex-col gap-4 h-full overflow-hidden">
+        <div className="grid grid-cols-3 gap-4 pt-4">
           <TextField
             label="Project"
             variant="outlined"
@@ -74,7 +77,7 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
             render={({ field }) => <TimeSpentSelect field={field} />}
           />
         </div>
-        <div className="p-4 rounded">
+        <div className="py-4 rounded overflow-scroll">
           <DynamicInputFields
             title="Things done"
             onChange={(value: FormTasks) => setValue("completed", value)}

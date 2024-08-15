@@ -22,20 +22,23 @@ const MainLayout: FC<LayoutProps> = () => {
     <div className={"grid lg:grid-cols-2 rounded p-4 gap-4 w-screen h-screen"}>
       <div
         className={clsx(
-          "block border rounded border-slate-700 p-4 bg-slate-100",
+          "h-full overflow-hidden block border rounded border-slate-700 bg-slate-100",
           {
             "max-lg:hidden": !isFormVisible,
           }
         )}
       >
-        <div className="form-container">
+        <div className="h-full flex p-4 pt-0">
           <DailyUpdateForm onSubmit={handleSubmit} />
         </div>
       </div>
       <div
-        className={clsx("block border h-full rounded border-slate-700", {
-          "max-lg:hidden": isFormVisible,
-        })}
+        className={clsx(
+          "block border h-full rounded border-slate-700 overflow-hidden",
+          {
+            "max-lg:hidden": isFormVisible,
+          }
+        )}
       >
         <RichTextEditor editorData={editorData} />
       </div>
