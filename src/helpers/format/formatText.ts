@@ -51,6 +51,11 @@ const formatTasks = (title: string, tasks: string[]): string => {
 
 const joinTasks = (tasks: string[]): string => {
   return tasks
-    .map((task, index) => `<p key={${index}}>${index + 1}) ${task}.</p>`)
+    .map(
+      (task, index) =>
+        `<p key={${index}}>\u200B\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0${
+          index + 1
+        }) ${task}.</p>`
+    )
     .join("");
 };
