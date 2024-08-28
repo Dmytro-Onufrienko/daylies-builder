@@ -19,12 +19,16 @@ const MainLayout: FC<LayoutProps> = () => {
   };
 
   return (
-    <div className={"grid lg:grid-cols-2 rounded p-4 gap-4 w-screen h-screen"}>
+    <div
+      className={
+        "grid lg:grid-cols-2 max-lg:block rounded p-4 gap-4 w-screen h-screen"
+      }
+    >
       <div
         className={clsx(
           "h-full overflow-hidden block border rounded border-slate-700 bg-slate-100",
           {
-            "max-lg:hidden": !isFormVisible,
+            "max-lg:hidden max-lg:h-0": !isFormVisible,
           }
         )}
       >
@@ -36,13 +40,17 @@ const MainLayout: FC<LayoutProps> = () => {
         className={clsx(
           "block border h-full rounded border-slate-700 overflow-hidden",
           {
-            "max-lg:hidden": isFormVisible,
+            "max-lg:hidden max-lg:h-0": isFormVisible,
           }
         )}
       >
         <RichTextEditor editorData={editorData} />
       </div>
-      <FloatingButton className="lg:hidden" onClick={toggleIsFormVisible} />
+      <FloatingButton
+        isFormVisible={isFormVisible}
+        className="lg:hidden"
+        onClick={toggleIsFormVisible}
+      />
     </div>
   );
 };

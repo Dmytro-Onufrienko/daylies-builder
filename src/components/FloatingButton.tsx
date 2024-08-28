@@ -1,25 +1,35 @@
 import { IconButton, Fab } from "@mui/material";
 import { FC } from "react";
-import SwitchAccessShortcutIcon from "@mui/icons-material/SwitchAccessShortcut";
+import TextSnippetOutlinedIcon from "@mui/icons-material/TextSnippetOutlined";
+import FormatListNumberedRtlOutlinedIcon from "@mui/icons-material/FormatListNumberedRtlOutlined";
 import clsx from "clsx";
 
 interface FloatingButtonProps {
   onClick: () => void;
   className?: string;
+  isFormVisible: boolean;
 }
 
 const fabStyle = {
   position: "absolute",
-  bottom: 16,
-  right: 16,
+  bottom: 25,
+  right: 25,
 };
 
-const FloatingButton: FC<FloatingButtonProps> = ({ onClick, className }) => {
+const FloatingButton: FC<FloatingButtonProps> = ({
+  onClick,
+  className,
+  isFormVisible,
+}) => {
   return (
     <div className={className}>
       <Fab sx={fabStyle} color="primary" aria-label="add">
         <IconButton className={clsx(className)} onClick={onClick}>
-          <SwitchAccessShortcutIcon />
+          {isFormVisible ? (
+            <TextSnippetOutlinedIcon />
+          ) : (
+            <FormatListNumberedRtlOutlinedIcon />
+          )}
         </IconButton>
       </Fab>
     </div>
