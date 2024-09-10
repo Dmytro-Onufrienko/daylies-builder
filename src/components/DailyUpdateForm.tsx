@@ -73,7 +73,7 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
           <Controller
             name="timeSpent"
             control={control}
-            defaultValue=""
+            defaultValue={8}
             render={({ field }) => <TimeSpentSelect field={field} />}
           />
         </div>

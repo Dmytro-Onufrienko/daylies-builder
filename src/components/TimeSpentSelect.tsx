@@ -1,6 +1,6 @@
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { FC } from "react";
-import { ControllerRenderProps  } from "react-hook-form";
+import { ControllerRenderProps } from "react-hook-form";
 import { DailyFormDate } from "./DailyUpdateForm";
 
 const arr = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -14,6 +14,7 @@ const TimeSpentSelect: FC<TimeSpentSelectProps> = ({ field }) => {
     <FormControl>
       <InputLabel id="demo-simple-select-label">Time Spent</InputLabel>
       <Select
+        defaultValue={8}
         labelId="demo-simple-select-label"
         id="demo-simple-select"
         label="Age"
