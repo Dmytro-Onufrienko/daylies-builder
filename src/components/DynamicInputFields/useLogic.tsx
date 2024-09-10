@@ -3,7 +3,7 @@ import { FormTasks } from "../DailyUpdateForm";
 import { v4 as uuidv4 } from "uuid";
 
 type UseLogic = (
-  { onChange }: { onChange: (value: FormTasks) => void; }
+  { onChange, onSubmit }: { onChange: (value: FormTasks) => void; onSubmit: () => void; }
 ) => {
   fields: FormTasks;
   handleChange: (fieldId: string, value: string) => void;
@@ -12,7 +12,7 @@ type UseLogic = (
   handleKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => void;
 }
 
-export const useLogic: UseLogic = ({ onChange }) => {
+export const useLogic: UseLogic = ({ onChange, onSubmit }) => {
   const [fields, setFields] = useState<FormTasks>([
     { id: 0, uuid: uuidv4(), value: "", ref: createRef() },
   ]);
@@ -48,7 +48,10 @@ export const useLogic: UseLogic = ({ onChange }) => {
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Enter") {
+    if (event.key === "Enter" && event.ctrlKey) {
+      event.preventDefault();
+      onSubmit();
+    } else if (event.key === "Enter") {
       event.preventDefault();
       addInput();
     }

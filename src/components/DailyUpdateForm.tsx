@@ -43,7 +43,6 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
       questions: formattedQuestions,
       tomorrow: formattedTomorrow,
     });
-    console.log(formattedText);
     onSubmit(formattedText);
   };
 
@@ -83,6 +82,7 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
           <DynamicInputFields
             title="Things done"
             onChange={(value: FormTasks) => setValue("completed", value)}
+            onSubmit={formSubmit(handleSubmit)}
           />
           <DynamicInputFields
             title="Questions/blocker and other"
