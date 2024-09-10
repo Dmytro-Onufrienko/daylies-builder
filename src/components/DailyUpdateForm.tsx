@@ -13,7 +13,7 @@ interface DailyUpdateFormProps {
 
 export type FormTask = { id: number; uuid: string; value: string; ref: RefObject<HTMLInputElement>; }
 
-export type FormTasks = ForemTask[];
+export type FormTasks = FormTask[];
 
 export type DailyFormDate = {
   project: string;
