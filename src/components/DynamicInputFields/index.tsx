@@ -1,9 +1,9 @@
 import { Box, TextField, IconButton, InputAdornment } from "@mui/material";
-import { FC, useRef, useState } from "react";
+import { FC } from "react";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import RemoveCircleOutlineIcon from "@mui/icons-material/RemoveCircleOutline";
-import { v4 as uuidv4 } from "uuid";
-import { FormTasks } from "./DailyUpdateForm";
+import { FormTasks } from "../DailyUpdateForm";
+import { useLogic } from "./useLogic";
 
 interface DynamicInputFieldsProps {
   title: string;
@@ -14,32 +14,7 @@ const DynamicInputFields: FC<DynamicInputFieldsProps> = ({
   title,
   onChange,
 }) => {
-  const countRef = useRef(0);
-  const [fields, setFields] = useState<FormTasks>([
-    { id: countRef.current, uuid: uuidv4(), value: "" },
-  ]);
-
-  const addInput = () => {
-    countRef.current++
-    setFields((prevFields) => [
-      ...prevFields,
-      { id: countRef.current, uuid: uuidv4(), value: "" },
-    ]);
-  };
-
-  const handleChange = (fieldId: string, value: string) => {
-    const newFields = fields.map((field) =>
-      field.uuid === fieldId ? { ...field, value } : field
-    );
-    setFields(newFields);
-    onChange(newFields);
-  };
-
-  const handleDelete = (fieldId: string) => {
-    const newFields = fields.filter((field) => field.uuid !== fieldId);
-    setFields(newFields);
-    onChange(newFields);
-  };
+  const { fields, handleChange, handleDelete, addInput, handleKeyDown } = useLogic({ onChange });
 
   return (
     <>
@@ -54,6 +29,8 @@ const DynamicInputFields: FC<DynamicInputFieldsProps> = ({
               placeholder={"Type here..."}
               value={field.value}
               onChange={(event) => handleChange(field.uuid, event.target.value)}
+              onKeyDown={handleKeyDown}
+              inputRef={field.ref}
               InputProps={{
                 endAdornment: (
                   <InputAdornment position="end">

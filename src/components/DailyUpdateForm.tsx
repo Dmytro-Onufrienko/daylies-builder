@@ -1,6 +1,6 @@
 import { Button, TextField } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers";
-import { FC } from "react";
+import { FC, RefObject } from "react";
 import { useForm, Controller } from "react-hook-form";
 import DynamicInputFields from "./DynamicInputFields";
 import TimeSpentSelect from "./TimeSpentSelect";
@@ -11,7 +11,9 @@ interface DailyUpdateFormProps {
   onSubmit: (updatedEditorData: string) => void;
 }
 
-export type FormTasks = Array<{ id: number; uuid: string; value: string; }>;
+export type FormTask = { id: number; uuid: string; value: string; ref: RefObject<HTMLInputElement>; }
+
+export type FormTasks = ForemTask[];
 
 export type DailyFormDate = {
   project: string;
