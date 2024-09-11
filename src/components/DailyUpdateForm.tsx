@@ -11,7 +11,7 @@ interface DailyUpdateFormProps {
   onSubmit: (updatedEditorData: string) => void;
 }
 
-export type FormTask = { id: number; uuid: string; value: string; ref: RefObject<HTMLInputElement>; }
+export type FormTask = { id: number; uuid: string; value: string; ref: RefObject<HTMLInputElement>; };
 
 export type FormTasks = FormTask[];
 
@@ -87,10 +87,12 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
           <DynamicInputFields
             title="Questions/blocker and other"
             onChange={(value: FormTasks) => setValue("questions", value)}
+            onSubmit={formSubmit(handleSubmit)}
           />
           <DynamicInputFields
             title="Tomorrow plans"
             onChange={(value: FormTasks) => setValue("tomorrow", value)}
+            onSubmit={formSubmit(handleSubmit)}
           />
         </div>
       </div>
