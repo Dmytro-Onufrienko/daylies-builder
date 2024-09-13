@@ -30,7 +30,8 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
     handleSubmit: formSubmit,
     control,
     setValue,
-  } = useForm<DailyFormDate>();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  } = useForm<any>();
 
   const handleSubmit = (data: DailyFormDate) => {
     const { completed, questions, tomorrow } = data;
@@ -69,7 +70,7 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
                 value={field.value}
                 // @ts-expect-error-error
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                onChange={(newDate: any) =>
+                onChange={(newDate: never) =>
                   newDate && setValue("date", newDate)
                 }
               />
@@ -86,20 +87,19 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
           <DynamicInputFields
             title="Things done"
             // @ts-expect-error-error
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            onChange={(value: any) => setValue("completed", value)}
+            onChange={(value: never) => setValue("completed", value)}
             onSubmit={formSubmit(handleSubmit)}
           />
           <DynamicInputFields
             title="Questions/blocker and other"
             // @ts-expect-error-error
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            onChange={(value: any) => setValue("questions", value)}
+            onChange={(value: never) => setValue("questions", value)}
             onSubmit={formSubmit(handleSubmit)}
           />
           <DynamicInputFields
             title="Tomorrow plans"
-            onChange={(value: FormTasks) => setValue("tomorrow", value)}
+            // @ts-expect-error-error
+            onChange={(value: never) => setValue("tomorrow", value)}
             onSubmit={formSubmit(handleSubmit)}
           />
         </div>

@@ -2,7 +2,8 @@ import { formatDate } from "./formatDate";
 
 type FormatText = (options: {
   project: string;
-  date: Date;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  date: unknown;
   timeSpent: number | string;
   completed: string[];
   questions: string[];
@@ -20,7 +21,7 @@ export const formatText: FormatText = ({
   const heading: string = `
     <b><h1>${project}:</h1></b>`;
   const formattedCompleted = formatTasks(
-    `Today <b>(${formatDate(date)})</b> I have done the following:`,
+    `Today <b>(${formatDate(date as Date)})</b> I have done the following:`,
     completed
   );
   const formattedQuestions = formatTasks(
