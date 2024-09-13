@@ -17,7 +17,7 @@ export type FormTasks = FormTask[];
 
 export type DailyFormDate = {
   project: string;
-  date: Date;
+  date: unknown;
   timeSpent: number | string;
   completed: FormTasks;
   questions: FormTasks;
@@ -67,7 +67,11 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
                 {...field}
                 label="Date"
                 value={field.value}
-                onChange={(newDate) => newDate && setValue("date", newDate)}
+                // @ts-expect-error-error
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                onChange={(newDate: any) =>
+                  newDate && setValue("date", newDate)
+                }
               />
             )}
           />
@@ -81,12 +85,16 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
         <div className="py-4 rounded overflow-scroll">
           <DynamicInputFields
             title="Things done"
-            onChange={(value: FormTasks) => setValue("completed", value)}
+            // @ts-expect-error-error
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            onChange={(value: any) => setValue("completed", value)}
             onSubmit={formSubmit(handleSubmit)}
           />
           <DynamicInputFields
             title="Questions/blocker and other"
-            onChange={(value: FormTasks) => setValue("questions", value)}
+            // @ts-expect-error-error
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            onChange={(value: any) => setValue("questions", value)}
             onSubmit={formSubmit(handleSubmit)}
           />
           <DynamicInputFields

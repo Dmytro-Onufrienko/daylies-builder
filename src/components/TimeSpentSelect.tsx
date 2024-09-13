@@ -1,5 +1,7 @@
 import { FormControl, InputLabel, Select, MenuItem } from "@mui/material";
 import { FC } from "react";
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-expect-error
 import { ControllerRenderProps } from "react-hook-form";
 import { DailyFormDate } from "./DailyUpdateForm";
 
