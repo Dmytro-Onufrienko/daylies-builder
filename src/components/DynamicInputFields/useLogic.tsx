@@ -1,4 +1,4 @@
-import { useState, useCallback, createRef, useEffect } from "react";
+import { useState, useCallback, createRef, useEffect, useRef } from "react";
 import { FormTasks } from "../DailyUpdateForm";
 import { v4 as uuidv4 } from "uuid";
 
@@ -16,14 +16,15 @@ export const useLogic: UseLogic = ({ onChange, onSubmit }) => {
   const [fields, setFields] = useState<FormTasks>([
     { id: 0, uuid: uuidv4(), value: "", ref: createRef() },
   ]);
+  const prevFieldCountRef = useRef(fields.length);
 
   useEffect(() => {
-    const timeoutId = setTimeout(() => {
+    if (fields.length > prevFieldCountRef.current) {
       const lastField = fields[fields.length - 1];
       lastField?.ref?.current?.focus();
-    }, 0);
-
-    return () => clearTimeout(timeoutId);
+    }
+    
+    prevFieldCountRef.current = fields.length;
   }, [fields]);
 
   const addInput = useCallback(() => {
