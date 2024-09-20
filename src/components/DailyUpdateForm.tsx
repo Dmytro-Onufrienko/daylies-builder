@@ -54,6 +54,7 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
     onSubmit(formattedText);
   };
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const debouncedHandleSubmit = useCallback(
     debounce(() => {
       handleSubmit(getValues());
