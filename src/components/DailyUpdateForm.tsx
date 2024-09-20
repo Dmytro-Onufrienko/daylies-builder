@@ -1,6 +1,6 @@
-import { Button, TextField } from "@mui/material";
+import { debounce, TextField } from "@mui/material";
 import { DatePicker } from "@mui/x-date-pickers";
-import { FC, RefObject } from "react";
+import { FC, RefObject, useCallback, useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import DynamicInputFields from "./DynamicInputFields";
 import TimeSpentSelect from "./TimeSpentSelect";
@@ -11,7 +11,12 @@ interface DailyUpdateFormProps {
   onSubmit: (updatedEditorData: string) => void;
 }
 
-export type FormTask = { id: number; uuid: string; value: string; ref: RefObject<HTMLInputElement>; };
+export type FormTask = {
+  id: number;
+  uuid: string;
+  value: string;
+  ref: RefObject<HTMLInputElement>;
+};
 
 export type FormTasks = FormTask[];
 
@@ -27,11 +32,13 @@ export type DailyFormDate = {
 const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
   const {
     register,
-    handleSubmit: formSubmit,
     control,
     setValue,
+    watch,
+    getValues,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } = useForm<any>();
+  const watchAllFields = watch();
 
   const handleSubmit = (data: DailyFormDate) => {
     const { completed, questions, tomorrow } = data;
@@ -47,11 +54,19 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
     onSubmit(formattedText);
   };
 
+  const debouncedHandleSubmit = useCallback(
+    debounce(() => {
+      handleSubmit(getValues());
+    }, 500),
+    []
+  );
+
+  useEffect(() => {
+    debouncedHandleSubmit();
+  }, [watchAllFields]);
+
   return (
-    <form
-      className="h-full flex flex-1 flex-col"
-      onSubmit={formSubmit(handleSubmit)}
-    >
+    <form className="h-full flex flex-1 flex-col">
       <div className="flex flex-col gap-4 h-full overflow-hidden">
         <div className="grid grid-cols-3 gap-4 pt-4">
           <TextField
@@ -88,26 +103,18 @@ const DailyUpdateForm: FC<DailyUpdateFormProps> = ({ onSubmit }) => {
             title="Things done"
             // @ts-expect-error-error
             onChange={(value: never) => setValue("completed", value)}
-            onSubmit={formSubmit(handleSubmit)}
           />
           <DynamicInputFields
             title="Questions/blocker and other"
             // @ts-expect-error-error
             onChange={(value: never) => setValue("questions", value)}
-            onSubmit={formSubmit(handleSubmit)}
           />
           <DynamicInputFields
             title="Tomorrow plans"
             // @ts-expect-error-error
             onChange={(value: never) => setValue("tomorrow", value)}
-            onSubmit={formSubmit(handleSubmit)}
           />
         </div>
-      </div>
-      <div className="w-full flex justify-center">
-        <Button type="submit" variant="contained" color="primary">
-          Submit
-        </Button>
       </div>
     </form>
   );

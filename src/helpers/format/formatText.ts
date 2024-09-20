@@ -34,7 +34,7 @@ export const formatText: FormatText = ({
     ${heading}
     ${formattedCompleted}
     ${formattedQuestions}
-    <h3>Total time spent: ${timeSpent} Hours</h3>
+    <h3>Total time spent: <b>${timeSpent} Hours</b></h3>
     ${formattedTomorrow}
   `;
 };

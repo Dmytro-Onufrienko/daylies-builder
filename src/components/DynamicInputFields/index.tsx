@@ -8,15 +8,13 @@ import { useLogic } from "./useLogic";
 interface DynamicInputFieldsProps {
   title: string;
   onChange: (value: FormTasks) => void;
-  onSubmit: () => void;
 }
 
 const DynamicInputFields: FC<DynamicInputFieldsProps> = ({
   title,
   onChange,
-  onSubmit
 }) => {
-  const { fields, handleChange, handleDelete, addInput, handleKeyDown } = useLogic({ onChange, onSubmit });
+  const { fields, handleChange, handleDelete, addInput, handleKeyDown } = useLogic({ onChange });
 
   return (
     <>
